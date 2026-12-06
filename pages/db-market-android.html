@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>두범마켓 Android — doobeom Portfolio</title>
+  <title>마켓 Android — Portfolio</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,7 +50,7 @@
     </details>
 
 <div class="hero">
-        <h2>두범마켓 — Consumer Commerce Hybrid App</h2>
+        <h2>마켓 — Consumer Commerce Hybrid App</h2>
         <p>식품 커머스 소비자 앱. 네이티브가 Splash·버전점검·SNS 로그인·푸시·딥링크·결제를 담당하고, 본 서비스는 WebView로 구동합니다.</p>
         <div class="chips">
           <span class="chip">Kotlin + Compose</span>
@@ -64,7 +64,7 @@
       <section id="overview">
         <h3>1. Overview</h3>
         <div class="card-grid">
-          <div class="card"><strong>패키지</strong><span>com.doobeom</span></div>
+          <div class="card"><strong>패키지</strong><span>com.example</span></div>
           <div class="card"><strong>버전</strong><span>~1.0.50 (versionCode 205)</span></div>
           <div class="card"><strong>min / target</strong><span>24 / 35</span></div>
           <div class="card"><strong>패턴</strong><span>Hybrid + MVVM + Koin</span></div>
@@ -126,7 +126,7 @@ flowchart TB
     MOD[data/model]
   end
   subgraph Bridge
-    BR[WebViewBridge<br/>Doobeom_Android]
+    BR[WebViewBridge<br/>Example_Android]
   end
   SPL --> KOIN
   WV --> BR
@@ -176,12 +176,12 @@ sequenceDiagram
 
       <section id="bridge">
         <h3>5. WebView Bridge</h3>
-        <p>인터페이스명 <code>Doobeom_Android</code> — 토큰, 푸시, SNS 로그인, UI 제어를 웹에 노출합니다.</p>
+        <p>인터페이스명 <code>Example_Android</code> — 토큰, 푸시, SNS 로그인, UI 제어를 웹에 노출합니다.</p>
         <div class="diagram">
           <div class="diagram-label">브릿지 커맨드 맵</div>
           <pre class="mermaid">
 flowchart TB
-  WEB[Web JS] --> BR[Doobeom_Android]
+  WEB[Web JS] --> BR[Example_Android]
   BR --> T[Token / Session]
   BR --> P[Push Subscribe]
   BR --> L[SNS Login]
@@ -217,8 +217,8 @@ mindmap
           <pre class="mermaid">
 flowchart LR
   subgraph Schemes
-    S1[doobeom]
-    S2[doobeom]
+    S1[example]
+    S2[example]
   end
   subgraph Platforms
     FDL[Firebase Dynamic Links]
@@ -279,7 +279,7 @@ flowchart LR
           <div class="diagram-label">주요 패키지</div>
           <pre class="mermaid">
 flowchart TD
-  R[com.doobeom]
+  R[com.example]
   R --> UI[ui/ splash webview auth push permission]
   R --> DATA[data/ source model]
   R --> NET[network]
@@ -287,7 +287,7 @@ flowchart TD
   R --> FB[firebase]
   R --> BR[bridgeInterface]
   R --> UT[util pref]
-  R --> APP[DoobeomApplication]
+  R --> APP[ExampleApplication]
           </pre>
         </div>
       </section>
@@ -304,7 +304,7 @@ flowchart TD
         </div>
       </section>
 
-      <footer>doobeom Portfolio · portfolio-db-market-android · doobeom Mobile</footer>
+      <footer>dmnk.x Portfolio · portfolio-db-market-android · Mobile</footer>
     </div>
   </div>
   <script>

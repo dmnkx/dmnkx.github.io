@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Batch IaC — doobeom Portfolio</title>
+  <title>Batch IaC — Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -46,13 +46,13 @@
 
       <header class="hero">
         <div class="hero-badge">Infrastructure as Code · AWS Batch</div>
-        <h1>두범(doobeom) Batch<br>스케줄링 인프라 프로젝트</h1>
+        <h1>Batch<br>스케줄링 인프라 프로젝트</h1>
         <p>
           Pulumi(Python) 기반 IaC로 AWS Batch 배치 작업 인프라를 선언적으로 관리합니다.
           EventBridge Scheduler, Step Functions, Lambda를 연동해 정기 배치의 실행·모니터링·알림을 자동화합니다.
         </p>
         <div class="meta-row">
-          <span class="chip"><strong>회사</strong> 두범 (doobeom)</span>
+          <span class="chip"><strong>업종</strong> 이커머스</span>
           <span class="chip"><strong>유형</strong> Batch IaC</span>
           <span class="chip"><strong>언어</strong> Python / Pulumi</span>
           <span class="chip"><strong>인프라</strong> AWS · ap-northeast-2</span>
@@ -65,7 +65,7 @@
       <section id="overview">
         <h2><span class="num">01</span> 프로젝트 개요</h2>
         <p class="section-desc">
-          이커머스 플랫폼 <strong>두범(doobeom)</strong>의 백엔드 배치 작업(주문 처리, 포인트 만료, 랭킹 집계, 데이터 정책 등)을
+          이커머스 플랫폼의 백엔드 배치 작업(주문 처리, 포인트 만료, 랭킹 집계, 데이터 정책 등)을
           AWS에서 안정적으로 스케줄링·실행하기 위한 Infrastructure as Code 프로젝트입니다.
         </p>
 
@@ -272,7 +272,7 @@ pulumi_archive==0.2.2</code></pre>
             </div>
           </div>
           <div class="env-shared" style="margin-top:1.25rem">
-            State Backend → <code>s3://doobeom-devops-iac-state/batch</code>
+            State Backend → <code>s3://example-devops-iac-state/batch</code>
           </div>
         </div>
 
@@ -334,7 +334,7 @@ pulumi_archive==0.2.2</code></pre>
         <p class="section-desc">모듈화된 Python 클래스로 AWS 리소스 유형별 책임을 분리했습니다.</p>
 
         <div class="file-tree">
-<pre><span class="dir">sys-iac-doobeom-batch/</span>
+<pre><span class="dir">sys-iac-example-batch/</span>
 ├── <span class="file">__main__.py</span>                 <span class="comment"># Pulumi 진입점 · 생성 순서 오케스트레이션</span>
 ├── <span class="file">Pulumi.yaml</span>                 <span class="comment"># 프로젝트 메타 · S3 백엔드</span>
 ├── <span class="file">Pulumi.batch-dev.yaml</span>       <span class="comment"># 개발 Stack Config</span>
@@ -482,7 +482,7 @@ pulumi_archive==0.2.2</code></pre>
             <div class="pipe-step">
               <div class="step-n">1</div>
               <div class="step-t">Git Clone</div>
-              <div class="step-d">doobeom-sys/db-notify-lambda</div>
+              <div class="step-d">example-sys/db-notify-lambda</div>
             </div>
             <div class="pipe-conn">→</div>
             <div class="pipe-step">
@@ -539,7 +539,7 @@ pulumi_archive==0.2.2</code></pre>
             <div class="env-col dev">
               <div class="env-name">batch-dev</div>
               <ul>
-                <li>Profile <span>doobeom-dev</span></li>
+                <li>Profile <span>example-dev</span></li>
                 <li>ECR <span>db-dev-batch</span></li>
                 <li>스케줄 <span>일부</span></li>
                 <li>VPC <span>dev 전용</span></li>
@@ -548,7 +548,7 @@ pulumi_archive==0.2.2</code></pre>
             <div class="env-col stg">
               <div class="env-name">batch-stg</div>
               <ul>
-                <li>Profile <span>doobeom-dev</span></li>
+                <li>Profile <span>example-dev</span></li>
                 <li>ECR <span>db-stg-batch</span></li>
                 <li>스케줄 <span>일부</span></li>
                 <li>VPC <span>stg 전용</span></li>
@@ -557,7 +557,7 @@ pulumi_archive==0.2.2</code></pre>
             <div class="env-col prod">
               <div class="env-name">batch-prod</div>
               <ul>
-                <li>Profile <span>doobeom-prod</span></li>
+                <li>Profile <span>example-prod</span></li>
                 <li>ECR <span>db-prod-batch</span></li>
                 <li>스케줄 <span>30+</span></li>
                 <li>VPC <span>prod 격리</span></li>
@@ -565,7 +565,7 @@ pulumi_archive==0.2.2</code></pre>
             </div>
           </div>
           <div class="env-shared">
-            공통 코드베이스 · Stack Config만 환경별 YAML로 분기 · State: <code>s3://doobeom-devops-iac-state/batch</code>
+            공통 코드베이스 · Stack Config만 환경별 YAML로 분기 · State: <code>s3://example-devops-iac-state/batch</code>
           </div>
         </div>
 
@@ -761,7 +761,7 @@ docker push {ACCOUNT_ID}.dkr.ecr.ap-northeast-2.amazonaws.com/db-prod-batch:late
       </div>
 
       <footer>
-        <p>두범(doobeom) Batch IaC Portfolio · Pulumi + AWS · ap-northeast-2</p>
+        <p>Batch IaC Portfolio · Pulumi + AWS · ap-northeast-2</p>
       </footer>
     </div>
   </div>

@@ -17,7 +17,7 @@
   var brand = document.createElement("a");
   brand.className = "pf-nav__brand";
   brand.href = rootPrefix + "index.html";
-  brand.innerHTML = "<span>doobeom</span> Portfolio";
+  brand.innerHTML = "<span>dmnk.x</span> Portfolio";
   nav.appendChild(brand);
 
   var tabs = document.createElement("div");

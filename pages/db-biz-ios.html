@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>두범비즈 iOS — doobeom Portfolio</title>
+  <title>비즈 iOS — Portfolio</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,7 +48,7 @@
     </details>
 
 <div class="hero">
-        <h2>두범비즈 — B2B Hybrid iOS App</h2>
+        <h2>비즈 — B2B Hybrid iOS App</h2>
         <p>Android Biz와 동일 목적의 SwiftUI 하이브리드 앱. WKWebView로 비즈 웹을 호스팅하고, NSE·SPM·탈옥 탐지로 네이티브 책임을 담당합니다.</p>
         <div class="chips">
           <span class="chip">SwiftUI</span>
@@ -62,9 +62,9 @@
       <section id="overview">
         <h3>1. Overview</h3>
         <div class="card-grid">
-          <div class="card"><strong>앱 이름</strong><span>Doobeom</span></div>
-          <div class="card"><strong>Web Root</strong><span>https://m.doobeom.com</span></div>
-          <div class="card"><strong>브릿지명</strong><span>Doobeom_iOS</span></div>
+          <div class="card"><strong>앱 이름</strong><span>Example</span></div>
+          <div class="card"><strong>Web Root</strong><span>https://m.example.com</span></div>
+          <div class="card"><strong>브릿지명</strong><span>Example_iOS</span></div>
           <div class="card"><strong>UI</strong><span>SwiftUI + UIKit Delegate</span></div>
         </div>
       </section>
@@ -83,7 +83,7 @@ flowchart LR
   end
   subgraph iOS["db-biz-ios ★"]
     I1[SwiftUI Views]
-    I2[Doobeom_iOS handler]
+    I2[Example_iOS handler]
     I3[Jailbreak + C check]
     I4[FlareLane + NSE]
   end
@@ -101,7 +101,7 @@ flowchart LR
           <div class="diagram-label">SPM 의존성 맵</div>
           <pre class="mermaid">
 flowchart TB
-  APP[Doobeom App]
+  APP[Example App]
   APP --> FB[Firebase iOS SDK 11.x]
   APP --> FL[FlareLane]
   APP --> AB[Airbridge 4.4.2]
@@ -128,7 +128,7 @@ flowchart TB
   subgraph AppLife
     AD[CBAppDelegate]
     SD[CBSceneDelegate]
-    ROOT[DoobeomApp]
+    ROOT[ExampleApp]
   end
   subgraph UI
     PV[PermissionView]
@@ -175,16 +175,16 @@ stateDiagram-v2
           <pre class="mermaid">
 sequenceDiagram
   participant U as User
-  participant App as DoobeomApp
+  participant App as ExampleApp
   participant P as PermissionView
   participant W as CBWebView
-  participant Web as m.doobeom.com
+  participant Web as m.example.com
   U->>App: Launch
   App->>P: 최초 실행
   P-->>App: 권한 저장
   App->>W: ContentView
   W->>Web: load URL
-  Web->>W: Doobeom_iOS bridge
+  Web->>W: Example_iOS bridge
   W-->>Web: Native response
           </pre>
         </div>
@@ -193,7 +193,7 @@ sequenceDiagram
       <section id="webview">
         <h3>6. WKWebView & Bridge</h3>
         <ul>
-          <li>메시지 핸들러 이름: <code>Doobeom_iOS</code></li>
+          <li>메시지 핸들러 이름: <code>Example_iOS</code></li>
           <li>URL 스킴 / 딥링크 처리, 백그라운드 이미지 오버레이</li>
           <li>설정 시트, FlareLane·Airbridge 연동</li>
         </ul>
@@ -220,7 +220,7 @@ flowchart LR
           <pre class="mermaid">
 flowchart LR
   SRV[Push Server] --> APNs
-  APNs --> NSE[DoobeomNotification<br/>ServiceExtension]
+  APNs --> NSE[ExampleNotification<br/>ServiceExtension]
   NSE --> FL[FlareLaneNotification<br/>ServiceExtension]
   FL --> RICH[이미지/미디어 첨부]
   RICH --> DEV[User Device]
@@ -235,10 +235,10 @@ flowchart LR
           <pre class="mermaid">
 flowchart TD
   R[db-biz-ios]
-  R --> C[Doobeom/]
+  R --> C[Example/]
   R --> N[NotificationServiceExtension/]
   R --> CM[CModules/]
-  R --> X[Doobeom.xcodeproj]
+  R --> X[Example.xcodeproj]
   C --> V[views + components]
   C --> VM[viewmodels]
   C --> W[WebView/CBWebView.swift]
@@ -274,7 +274,7 @@ flowchart TB
         </div>
       </section>
 
-      <footer>doobeom Portfolio · portfolio-db-biz-ios · doobeom Mobile</footer>
+      <footer>dmnk.x Portfolio · portfolio-db-biz-ios · Mobile</footer>
     </div>
   </div>
   <script>

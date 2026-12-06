@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Playwright E2E QA — doobeom Portfolio</title>
+  <title>Playwright E2E QA — Portfolio</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,15 +56,15 @@
 
       <div class="hero">
         <div class="hero-badge">E2E Automation · Playwright 1.49</div>
-        <h2>두범마켓 이커머스<br />엔드투엔드 자동화 테스트</h2>
+        <h2>마켓 이커머스<br />엔드투엔드 자동화 테스트</h2>
         <p>
           Microsoft Playwright로 실제 사용자 여정(신상품 확인 → 로그인 → 장바구니 → 주문 → 결제 수단 선택)을
           브라우저에서 재현·검증하는 E2E 테스트 스위트입니다. Chromium/WebKit 크로스 브라우저와
           iframe·동적 팝업 등 이커머스 UI 과제를 다룹니다.
         </p>
         <div class="meta-row">
-          <span class="chip"><strong>회사</strong> 두범 (doobeom)</span>
-          <span class="chip"><strong>대상</strong> doobeommarket.com</span>
+          <span class="chip"><strong>업종</strong> 이커머스</span>
+          <span class="chip"><strong>대상</strong> examplemarket.com</span>
           <span class="chip"><strong>프레임워크</strong> @playwright/test</span>
           <span class="chip"><strong>브라우저</strong> Chrome · Safari(WebKit)</span>
         </div>
@@ -98,7 +98,7 @@ flowchart LR
           </pre>
         </div>
         <div class="card-grid">
-          <div class="card"><strong>카탈로그 검증</strong><span>신상품 로드 · 품절 오버레이 · 두범배송 필터 재집계</span></div>
+          <div class="card"><strong>카탈로그 검증</strong><span>신상품 로드 · 품절 오버레이 · 배송 필터 재집계</span></div>
           <div class="card"><strong>주문 플로우</strong><span>로그인 → 장바구니 → 배송 타입 → 결제 iframe</span></div>
           <div class="card"><strong>UI 장애물 제거</strong><span>시스템 팝업·바텀시트·툴팁 DOM 제거</span></div>
           <div class="card"><strong>크로스 브라우저</strong><span>Chrome 채널 + Safari(WebKit) 프로젝트</span></div>
@@ -125,7 +125,7 @@ flowchart TB
   L2["playwright/test Runner · Fixture · HTML Reporter"]
   L3["Playwright Core · Locator · Frame · evaluate"]
   L4["Browser · Chromium/Chrome · WebKit"]
-  L5["Target · doobeommarket.com · 결제 iframe"]
+  L5["Target · examplemarket.com · 결제 iframe"]
   L1 --> L2 --> L3 --> L4 --> L5
           </pre>
         </div>
@@ -157,7 +157,7 @@ flowchart TB
     PW[Page]
   end
   subgraph App["Target"]
-    SITE[doobeommarket.com]
+    SITE[examplemarket.com]
     PAY[결제 iframe]
   end
   CFG --> DISP
@@ -249,7 +249,7 @@ flowchart TB
   expect: { timeout: 5000 },
   reporter: [['html', { outputFolder: 'test-results', open: 'never' }]],
   use: {
-    baseURL: 'https://doobeommarket.com/',
+    baseURL: 'https://examplemarket.com/',
     viewport: { width: 1280, height: 720 },
     ignoreHTTPSErrors: true,
     video: 'retain-on-failure',
@@ -289,7 +289,7 @@ flowchart LR
         <h3>7. 신상품 갯수 체크</h3>
         <p>
           파일: <code>tests/countNewProducts.spec.js</code> —
-          신상품 카드를 순회하며 전체·품절 수량을 집계하고, 두범배송 필터 후 동일 로직으로 재검증합니다.
+          신상품 카드를 순회하며 전체·품절 수량을 집계하고, 배송 필터 후 동일 로직으로 재검증합니다.
         </p>
         <div class="diagram">
           <div class="diagram-label">집계 알고리즘</div>
@@ -305,7 +305,7 @@ flowchart TD
   G --> D
   H --> D
   D -->|no| I[console.log 전체/품절]
-  I --> J[두범배송 필터 클릭]
+  I --> J[배송 필터 클릭]
   J --> B2[getNewProductCount 재호출]
           </pre>
         </div>
@@ -317,7 +317,7 @@ flowchart TD
 <pre><code>const isSoldOut = await product
   .locator('.sold-out-cover')
   .isVisible();
-// 필터: label[for="doobeom_delivery_check"]</code></pre>
+// 필터: label[for="example_delivery_check"]</code></pre>
       </section>
 
       <section id="test-order">
@@ -332,7 +332,7 @@ flowchart TD
 sequenceDiagram
   participant T as Test
   participant P as Page
-  participant S as doobeommarket.com
+  participant S as examplemarket.com
   participant I as 결제 iframe
 
   T->>P: goto /ko/login
@@ -483,7 +483,7 @@ npx playwright show-report</code></pre>
         </div>
       </section>
 
-      <footer>doobeom Portfolio · portfolio-playwright · doobeom Infra</footer>
+      <footer>dmnk.x Portfolio · portfolio-playwright · Infra</footer>
     </div>
   </div>
   <script>

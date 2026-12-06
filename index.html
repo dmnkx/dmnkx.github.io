@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>doobeom Portfolio</title>
-  <meta name="description" content="두범(doobeom) 포트폴리오 — IaC, CI/CD, 모바일 앱 아키텍처" />
+  <title>dmnk.x Portfolio</title>
+  <meta name="description" content="dmnk.x 포트폴리오 — IaC, CI/CD, 모바일 앱 아키텍처" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -220,13 +220,13 @@
 <body>
   <div class="shell">
     <nav class="pf-nav" aria-label="포트폴리오 탭" id="top-nav">
-      <a class="pf-nav__brand" href="#home"><span>김두범</span> Portfolio</a>
+      <a class="pf-nav__brand" href="#home"><span>dmnk.x</span> Portfolio</a>
       <div class="pf-nav__tabs" role="tablist" id="tab-list"></div>
     </nav>
 
     <main class="landing" id="landing">
       <div class="landing-inner">
-        <div class="landing-brand">김두범</div>
+        <div class="landing-brand">dmnk.x</div>
         <a
           class="landing-github"
           href="https://github.com/dmnkx"
@@ -328,7 +328,7 @@
         // 캐시된 옛 catalog 호환
         if (QA_IDS[item.id]) return "qa";
         if (group === "web") return "frontend";
-        if (group === "doobeom") {
+        if (group === "example") {
           group = CI_IDS[item.id] ? "ci" : "infra";
         }
         return group;
@@ -366,7 +366,7 @@
           el.classList.remove("is-active");
           el.setAttribute("aria-selected", "false");
         });
-        document.title = "doobeom Portfolio";
+        document.title = "dmnk.x Portfolio";
       }
 
       function showPortfolio(item) {
@@ -380,7 +380,7 @@
           el.classList.toggle("is-active", on);
           el.setAttribute("aria-selected", on ? "true" : "false");
         });
-        document.title = item.label + " — doobeom Portfolio";
+        document.title = item.label + " — Portfolio";
       }
 
       function route() {

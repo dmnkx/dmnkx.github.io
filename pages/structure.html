@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Automation Infra — doobeom Portfolio</title>
+  <title>Automation Infra — Portfolio</title>
   <meta name="description" content="Docker Compose 기반 업무 자동화·모니터링 인프라 구성도" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +47,7 @@
     </details>
 
     <header class="hero reveal" id="top">
-      <p class="brand">doobeom</p>
+      <p class="brand">dmnk.x</p>
       <h1>업무 자동화 인프라</h1>
       <p class="lead">
         Docker Compose 단일 스택으로 프록시·워크플로 오케스트레이션·브라우저 자동화·FastAPI·관측성을
@@ -55,7 +55,7 @@
       </p>
       <div class="hero-meta">
         <div>Stack <span>Docker Compose · Bridge</span></div>
-        <div>Scope <span>dev.doobeom.io</span></div>
+        <div>Scope <span>dev.example.io</span></div>
         <div>Services <span>11 containers</span></div>
         <div>Source <span>docker-compose.yml</span></div>
       </div>
@@ -182,17 +182,17 @@
       <div class="diagram">
         <svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg">
           <rect x="20" y="20" width="180" height="48" rx="3" fill="#14241c" stroke="#3ecf8e" stroke-width="1.5"/>
-          <text x="110" y="42" text-anchor="middle" fill="#3ecf8e" font-family="IBM Plex Mono,monospace" font-size="11">*.dev.doobeom.io</text>
+          <text x="110" y="42" text-anchor="middle" fill="#3ecf8e" font-family="IBM Plex Mono,monospace" font-size="11">*.dev.example.io</text>
           <text x="110" y="58" text-anchor="middle" fill="#8fa89a" font-family="IBM Plex Mono,monospace" font-size="9">NPM :443</text>
           <line x1="200" y1="44" x2="250" y2="44" stroke="#8fa89a" marker-end="url(#ar)"/>
           <rect x="252" y="20" width="155" height="48" rx="3" fill="#141c24" stroke="#5b9fd4"/>
-          <text x="329" y="42" text-anchor="middle" fill="#5b9fd4" font-family="IBM Plex Mono,monospace" font-size="10">n8n.dev.doobeom.io</text>
+          <text x="329" y="42" text-anchor="middle" fill="#5b9fd4" font-family="IBM Plex Mono,monospace" font-size="10">n8n.dev.example.io</text>
           <text x="329" y="58" text-anchor="middle" fill="#8fa89a" font-family="IBM Plex Mono,monospace" font-size="9">→ n8n:5678</text>
           <rect x="420" y="20" width="155" height="48" rx="3" fill="#1a1624" stroke="#c4a5e7"/>
-          <text x="497" y="42" text-anchor="middle" fill="#c4a5e7" font-family="IBM Plex Mono,monospace" font-size="10">legal.dev.doobeom.io</text>
+          <text x="497" y="42" text-anchor="middle" fill="#c4a5e7" font-family="IBM Plex Mono,monospace" font-size="10">legal.dev.example.io</text>
           <text x="497" y="58" text-anchor="middle" fill="#8fa89a" font-family="IBM Plex Mono,monospace" font-size="9">→ legal:6678</text>
           <rect x="588" y="20" width="292" height="48" rx="3" fill="#141c24" stroke="#5b9fd4"/>
-          <text x="734" y="42" text-anchor="middle" fill="#5b9fd4" font-family="IBM Plex Mono,monospace" font-size="10">api.dev.doobeom.io (확장 계획)</text>
+          <text x="734" y="42" text-anchor="middle" fill="#5b9fd4" font-family="IBM Plex Mono,monospace" font-size="10">api.dev.example.io (확장 계획)</text>
           <text x="734" y="58" text-anchor="middle" fill="#8fa89a" font-family="IBM Plex Mono,monospace" font-size="9">/pg · /google → automation-api:8000</text>
           <rect x="20" y="95" width="860" height="85" rx="3" fill="#121814" stroke="#2a3d34"/>
           <text x="450" y="120" text-anchor="middle" fill="#8fa89a" font-family="IBM Plex Mono,monospace" font-size="10">NPM 관리 UI — 호스트 :8000 → 컨테이너 :81</text>
@@ -203,15 +203,15 @@
       </div>
 
       <div class="domain-row">
-        <div class="host">n8n.dev.doobeom.io</div>
+        <div class="host">n8n.dev.example.io</div>
         <div class="desc"><strong>n8n</strong> 메인 워크플로·웹훅. <code>N8N_PROTOCOL=https</code>, <code>WEBHOOK_URL</code> 설정. 호스트 포트 <code>5678</code>. External runners broker <code>:5679</code>.</div>
       </div>
       <div class="domain-row">
-        <div class="host">legal.dev.doobeom.io</div>
+        <div class="host">legal.dev.example.io</div>
         <div class="desc"><strong>legal</strong> 전용 n8n. 볼륨 <code>/data/legal</code>로 메인과 데이터 격리. 포트 <code>6678</code>.</div>
       </div>
       <div class="domain-row">
-        <div class="host">api.dev.doobeom.io</div>
+        <div class="host">api.dev.example.io</div>
         <div class="desc">단일 API 엔트리(계획). NPM Custom Location으로 <code>/pg/*</code>, <code>/google/*</code> → <code>automation-api:8000</code>. Kong 없이 NPM만으로 역할 분리.</div>
       </div>
     </section>
@@ -290,7 +290,7 @@
             <tr>
               <td class="svc"><span class="tag tag-auto">api</span> automation-api</td>
               <td>FastAPI — PG 정산, Google Spread/SheetTab</td>
-              <td><code>ghcr.io/doobeom-platform/automation-api:latest</code></td>
+              <td><code>ghcr.io/example-platform/automation-api:latest</code></td>
               <td><code>8001:8000</code></td>
               <td>amd64/arm64 · internal <code>automation-api:8000</code> · SA JSON 마운트</td>
             </tr>
@@ -432,7 +432,7 @@
         <p class="img-meta">type: official registry · service: legal</p>
         <p>
           메인 n8n과 <strong>분리된 두 번째 n8n</strong> 인스턴스입니다. 커스텀 패키지 없이 공식 이미지를 그대로 쓰며,
-          호스트·웹훅을 <code>legal.dev.doobeom.io</code> / 포트 <code>6678</code>에 맞춥니다.
+          호스트·웹훅을 <code>legal.dev.example.io</code> / 포트 <code>6678</code>에 맞춥니다.
           데이터는 <code>/data/legal</code>만 사용해 메인 워크플로·자격증명과 공간을 완전히 나눕니다.
         </p>
         <ul class="plain">
@@ -442,7 +442,7 @@
       </div>
 
       <div class="img-card" style="--c:var(--auto)">
-        <h4>automation-api <span class="img-ref">ghcr.io/doobeom-platform/automation-api:latest</span></h4>
+        <h4>automation-api <span class="img-ref">ghcr.io/example-platform/automation-api:latest</span></h4>
         <p class="img-meta">type: CI → GHCR (amd64/arm64) · base: python:3.14 · service: automation-api</p>
         <p>
           자체 개발 <strong>FastAPI</strong> 서비스입니다. Dockerfile은 <code>python:3.14</code>에 pip로 dependencies를 설치하고
@@ -537,7 +537,7 @@
           </svg>
         </div>
         <ol>
-          <li>사용자가 <code>n8n.dev.doobeom.io</code> 또는 웹훅으로 워크플로 실행</li>
+          <li>사용자가 <code>n8n.dev.example.io</code> 또는 웹훅으로 워크플로 실행</li>
           <li>n8n이 Task Broker <code>:5679</code>로 <code>n8n-runners</code>에 작업 위임</li>
           <li>Runner가 JS(Chromium 포함) / Python 태스크 수행 (<code>N8N_RUNNERS_AUTH_TOKEN</code> 인증)</li>
           <li>산출 파일은 <code>/data/shared-downloads</code>로 n8n·playwright와 공유</li>
@@ -732,7 +732,7 @@
 
       <h3>확장 방향</h3>
       <ul class="plain">
-        <li><code>api.dev.doobeom.io</code> 단일 엔트리 + path 라우팅 (<code>/pg</code>, <code>/google</code> → automation-api)</li>
+        <li><code>api.dev.example.io</code> 단일 엔트리 + path 라우팅 (<code>/pg</code>, <code>/google</code> → automation-api)</li>
         <li>automation-api: 서비스 계정 JSON 마운트 또는 <code>GOOGLE_APPLICATION_CREDENTIALS</code></li>
         <li>이미지 갱신: CI push 후 서버 <code>docker compose pull && up</code> 또는 Watchtower 검토</li>
       </ul>
@@ -758,7 +758,7 @@
     </section>
 
     <footer>
-      <div>doobeom · Operations Automation Infrastructure</div>
+      <div>Operations Automation Infrastructure</div>
       <div>Portfolio doc · docker-compose.yml 기반</div>
     </footer>
     </div><!-- /.wrap -->

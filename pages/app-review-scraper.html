@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>앱 리뷰 스크래퍼 — doobeom Portfolio</title>
+  <title>앱 리뷰 스크래퍼 — Portfolio</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,7 +53,7 @@
 
 <div class="hero">
         <h2>스토어 리뷰 수집 · NLP · Slack 알림</h2>
-        <p>두범·두범비즈의 App Store / Google Play 리뷰를 자동 수집하고, 한국어 감정 분석 후 Google Sheets에 저장하며 Slack으로 운영팀에 전달하는 배치 파이프라인입니다.</p>
+        <p>마켓·비즈 앱의 App Store / Google Play 리뷰를 자동 수집하고, 한국어 감정 분석 후 Google Sheets에 저장하며 Slack으로 운영팀에 전달하는 배치 파이프라인입니다.</p>
         <div class="chips">
           <span class="chip">Python 3.13+</span>
           <span class="chip">uv</span>
@@ -77,19 +77,19 @@
         <h3>2. 대상 앱</h3>
         <table>
           <tr><th>앱</th><th>iOS</th><th>Android</th></tr>
-          <tr><td>두범</td><td>1456133601</td><td><code>com.doobeom</code></td></tr>
-          <tr><td>두범비즈</td><td>6621208945</td><td><code>com.doobeom.biz</code></td></tr>
+          <tr><td>마켓</td><td>—</td><td><code>com.example</code></td></tr>
+          <tr><td>비즈</td><td>—</td><td><code>com.example.biz</code></td></tr>
         </table>
         <div class="diagram">
           <div class="diagram-label">모니터링 범위</div>
           <pre class="mermaid">
 flowchart LR
   subgraph iOS
-    I1[두범 App Store]
+    I1[마켓 App Store]
     I2[비즈 App Store]
   end
   subgraph Android
-    A1[두범 Play]
+    A1[마켓 Play]
     A2[비즈 Play]
   end
   I1 & I2 & A1 & A2 --> SCR[review-scraper]
@@ -285,7 +285,7 @@ flowchart TB
           <div class="diagram-label">소스 트리</div>
           <pre class="mermaid">
 flowchart TD
-  R[doobeom-app-review-scraper]
+  R[example-app-review-scraper]
   R --> MAIN[main.py]
   R --> COL[collector.py]
   R --> SEN[sender.py]
@@ -309,7 +309,7 @@ flowchart TD
         </div>
       </section>
 
-      <footer>doobeom Portfolio · portfolio-app-review-scraper · doobeom Mobile</footer>
+      <footer>dmnk.x Portfolio · portfolio-app-review-scraper · Mobile</footer>
     </div>
   </div>
   <script>

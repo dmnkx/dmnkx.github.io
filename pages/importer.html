@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CB Analysis Importer — doobeom Portfolio</title>
+  <title>CB Analysis Importer — Portfolio</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,14 +52,14 @@
 
       <div class="hero">
         <div class="hero-badge">Python · PyQt5 · pandas ETL</div>
-        <h2>CB Analysis Importer<br />두범비즈팀 통계자료 업로더</h2>
+        <h2>CB Analysis Importer<br />비즈팀 통계자료 업로더</h2>
         <p>
           CJ 출고 엑셀과 CCMC 원가 엑셀을 병합·정제해 로컬 xlsx로 저장하고,
           Google Sheets <code>RAW</code> 시트에 append하는 내부용 데스크톱 ETL 앱입니다.
           분석팀이 반복하던 수작업 병합을 GUI 한 번의 업로드로 자동화합니다.
         </p>
         <div class="meta-row">
-          <span class="chip"><strong>회사</strong> 두범 (doobeom)</span>
+          <span class="chip"><strong>업종</strong> 이커머스</span>
           <span class="chip"><strong>패키지</strong> cb-analysis-importer</span>
           <span class="chip"><strong>패턴</strong> MVVM</span>
           <span class="chip"><strong>배포</strong> Windows Installer → S3</span>
@@ -86,7 +86,7 @@
           </div>
           <div class="card">
             <strong>After</strong>
-            <span>두 파일 첨부 후 업로드 · convert() 정규화·집계·LEFT JOIN · ~/doobeombiz 저장 + Sheets append</span>
+            <span>두 파일 첨부 후 업로드 · convert() 정규화·집계·LEFT JOIN · ~/examplebiz 저장 + Sheets append</span>
           </div>
         </div>
         <div class="diagram">
@@ -100,7 +100,7 @@ flowchart LR
   subgraph App["AnalysisUploader"]
     GUI["PyQt5 GUI"]
     ETL["pandas convert()"]
-    Local["~/doobeombiz/*.xlsx"]
+    Local["~/examplebiz/*.xlsx"]
     Worker["UploadWorker QThread"]
   end
   Sheets["Google Sheets\nworksheet: RAW"]
@@ -122,7 +122,7 @@ flowchart LR
           <tr><td>GUI</td><td><code>PyQt5</code>, Fusion, <code>stylesheet.qss</code></td><td>데스크톱 UI, DnD</td></tr>
           <tr><td>데이터</td><td><code>pandas</code>, <code>numpy</code>, <code>openpyxl</code>, <code>xlrd</code></td><td>엑셀 I/O, 필터·groupby·merge</td></tr>
           <tr><td>클라우드</td><td><code>gspread</code>, <code>oauth2client</code></td><td>서비스 계정 Sheets append</td></tr>
-          <tr><td>설정</td><td><code>QSettings("Doobeom","Converter")</code></td><td>경로·인코딩 영속화</td></tr>
+          <tr><td>설정</td><td><code>QSettings("Example","Converter")</code></td><td>경로·인코딩 영속화</td></tr>
           <tr><td>패키징</td><td>PyInstaller, NSIS</td><td>onedir exe + Windows 설치</td></tr>
           <tr><td>CI/CD</td><td>GitHub Actions + AWS OIDC → S3</td><td>수동 트리거 빌드·배포</td></tr>
         </table>
@@ -192,7 +192,7 @@ sequenceDiagram
   participant MW as MainWidget
   participant VM as MainViewModel
   participant CV as convert()
-  participant FS as ~/doobeombiz
+  participant FS as ~/examplebiz
   participant UW as UploadWorker
   participant GS as Google Sheets RAW
 
@@ -201,7 +201,7 @@ sequenceDiagram
   MW->>VM: convert_button_clicked(fileInfo)
   VM->>CV: convert(fileInfo)
   CV-->>VM: result_df
-  VM->>FS: 두범비즈_변환_YYYYMMDDHHMM.xlsx
+  VM->>FS: 비즈_변환_YYYYMMDDHHMM.xlsx
   VM-->>MW: DataFrame
   MW->>UW: start(result_df)
   UW->>GS: append_rows(df)
@@ -270,7 +270,7 @@ flowchart TD
           <div class="diagram-label">alias 예시</div>
           <pre class="mermaid">
 flowchart LR
-  A["Cafe24(신) 유튜브쇼핑"] --> A2["두범비즈"]
+  A["Cafe24(신) 유튜브쇼핑"] --> A2["비즈"]
   B["카카오톡선물하기"] --> B2["카카오선물하기"]
   C["신세계TV쇼핑"] --> C2["신세계라이브쇼핑"]
   D["GS shop"] --> D2["GS SHOP"]
@@ -278,7 +278,7 @@ flowchart LR
           </pre>
         </div>
 <pre><code>channel_name_mapping = {
-  "Cafe24(신) 유튜브쇼핑": "두범비즈",
+  "Cafe24(신) 유튜브쇼핑": "비즈",
   "카카오톡선물하기": "카카오선물하기",
   "신세계TV쇼핑": "신세계라이브쇼핑",
   "GS shop": "GS SHOP",
@@ -380,7 +380,7 @@ sequenceDiagram
         </div>
         <table>
           <tr><th>항목</th><th>값 / 동작</th></tr>
-          <tr><td>인증</td><td><code>configs/doobeommarket-google_drive-api-key.json</code></td></tr>
+          <tr><td>인증</td><td><code>configs/examplemarket-google_drive-api-key.json</code></td></tr>
           <tr><td>대상</td><td>worksheet <code>RAW</code></td></tr>
           <tr><td>쓰기</td><td><code>append_rows</code> + <code>USER_ENTERED</code></td></tr>
         </table>
@@ -409,7 +409,7 @@ flowchart LR
           <li><strong>PyInstaller onedir</strong> — <code>dist/AnalysisUploader/</code></li>
           <li><strong>NSIS</strong> — <code>$PROGRAMFILES\AnalysisUploader</code> + 바로가기</li>
           <li><strong>버전 표시</strong> — short SHA를 UI에 노출</li>
-          <li><strong>산출물</strong> — <code>s3://doobeom-dev-deploy-store/AnalysisUploader/</code></li>
+          <li><strong>산출물</strong> — <code>s3://example-dev-deploy-store/AnalysisUploader/</code></li>
         </ul>
       </section>
 
@@ -488,7 +488,7 @@ classDiagram
         </table>
       </section>
 
-      <footer>doobeom Portfolio · portfolio-importer · doobeom Infra</footer>
+      <footer>dmnk.x Portfolio · portfolio-importer · Infra</footer>
     </div>
   </div>
   <script>

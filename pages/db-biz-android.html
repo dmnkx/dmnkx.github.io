@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>두범비즈 Android — doobeom Portfolio</title>
+  <title>비즈 Android — Portfolio</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,8 +48,8 @@
     </details>
 
 <div class="hero">
-        <h2>두범비즈 — B2B Hybrid Android App</h2>
-        <p>판매자/비즈니스를 위한 두범비즈 서비스를 WebView 하이브리드로 제공하는 네이티브 셸. 푸시·어트리뷰션·결제 앱 연동·권한 UX를 담당합니다.</p>
+        <h2>비즈 — B2B Hybrid Android App</h2>
+        <p>판매자/비즈니스를 위한 비즈 서비스를 WebView 하이브리드로 제공하는 네이티브 셸. 푸시·어트리뷰션·결제 앱 연동·권한 UX를 담당합니다.</p>
         <div class="chips">
           <span class="chip">Kotlin</span>
           <span class="chip">Jetpack Compose</span>
@@ -62,9 +62,9 @@
       <section id="overview">
         <h3>1. Overview</h3>
         <div class="card-grid">
-          <div class="card"><strong>패키지</strong><span>com.doobeom.biz</span></div>
+          <div class="card"><strong>패키지</strong><span>com.example.biz</span></div>
           <div class="card"><strong>타깃</strong><span>minSdk 29 / targetSdk 35</span></div>
-          <div class="card"><strong>Web Root</strong><span>https://m.doobeom.com</span></div>
+          <div class="card"><strong>Web Root</strong><span>https://m.example.com</span></div>
           <div class="card"><strong>유형</strong><span>B2B Hybrid Shell</span></div>
         </div>
         <p class="muted">Kotlin 2.1 · AGP 8.10 · Java 17 · Compose Material3 · Version Catalog</p>
@@ -73,21 +73,21 @@
       <section id="role">
         <h3>2. 역할과 포지션</h3>
         <div class="diagram">
-          <div class="diagram-label">두범 모바일 생태계에서의 위치</div>
+          <div class="diagram-label">모바일 생태계에서의 위치</div>
           <pre class="mermaid">
 flowchart TB
   subgraph Consumer["소비자"]
-    MA[두범마켓 Android]
-    MI[두범마켓 iOS]
+    MA[마켓 Android]
+    MI[마켓 iOS]
   end
   subgraph B2B["비즈니스"]
-    BA[두범비즈 Android<br/>★ 본 문서]
-    BI[두범비즈 iOS]
+    BA[비즈 Android<br/>★ 본 문서]
+    BI[비즈 iOS]
   end
   subgraph Shared["공유 / 운영"]
     SCR[리뷰 스크래퍼]
   end
-  WEB[(m.doobeom.com)]
+  WEB[(m.example.com)]
   BA --> WEB
   BI --> WEB
   SCR -.-> BA
@@ -183,7 +183,7 @@ sequenceDiagram
   participant S as SplashActivity
   participant P as PermissionActivity
   participant W as WebViewActivity
-  participant H as m.doobeom.com
+  participant H as m.example.com
   participant F as FlareLane/Airbridge
 
   U->>S: 앱 실행
@@ -226,8 +226,8 @@ flowchart LR
         </div>
         <h4>딥링크 / App Links</h4>
         <ul>
-          <li>커스텀 스킴: <code>doobeom://</code></li>
-          <li>Airbridge: <code>doobeom.abr.ge</code>, <code>doobeom.airbridge.io</code></li>
+          <li>커스텀 스킴: <code>example://</code></li>
+          <li>Airbridge: <code>example.abr.ge</code>, <code>example.airbridge.io</code></li>
           <li>결제앱 queries: 토스, KB Pay, 삼성페이 등</li>
         </ul>
       </section>
@@ -239,7 +239,7 @@ flowchart LR
           <pre class="mermaid">
 flowchart TD
   ROOT[db-biz-android]
-  ROOT --> APP[app/src/main/kotlin/.../doobeom]
+  ROOT --> APP[app/src/main/kotlin/.../example]
   ROOT --> GR[gradle/libs.versions.toml]
   ROOT --> KS[keystore/]
   APP --> VA[views/activities]
@@ -259,7 +259,7 @@ flowchart TD
           <div class="diagram-label">외부 서비스 연동</div>
           <pre class="mermaid">
 mindmap
-  root((두범비즈<br/>Android))
+  root((비즈<br/>Android))
     Messaging
       FlareLane Push
     Attribution
@@ -304,7 +304,7 @@ flowchart LR
         </div>
       </section>
 
-      <footer>doobeom Portfolio · portfolio-db-biz-android · doobeom Mobile</footer>
+      <footer>dmnk.x Portfolio · portfolio-db-biz-android · Mobile</footer>
     </div>
   </div>
   <script>

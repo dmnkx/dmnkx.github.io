@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>두범마켓 iOS — doobeom Portfolio</title>
+  <title>마켓 iOS — Portfolio</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,23 +52,23 @@
     </details>
 
 <div class="hero">
-        <h2>두범마켓 — Consumer Commerce iOS App</h2>
+        <h2>마켓 — Consumer Commerce iOS App</h2>
         <p>Android Market의 iOS 대응 앱. UIKit + WKWebView 하이브리드, 다환경 Fastlane, GitHub Actions 서명 자동화로 운영됩니다.</p>
         <div class="chips">
           <span class="chip">Swift / UIKit</span>
           <span class="chip">WKWebView</span>
           <span class="chip">SPM</span>
           <span class="chip">Fastlane</span>
-          <span class="chip">kr.co.doobeom</span>
+          <span class="chip">kr.co.example</span>
         </div>
       </div>
 
       <section id="overview">
         <h3>1. Overview</h3>
         <div class="card-grid">
-          <div class="card"><strong>번들</strong><span>kr.co.doobeom</span></div>
+          <div class="card"><strong>번들</strong><span>kr.co.example</span></div>
           <div class="card"><strong>UI</strong><span>Storyboard + ViewController</span></div>
-          <div class="card"><strong>브릿지</strong><span>Doobeom_iOS</span></div>
+          <div class="card"><strong>브릿지</strong><span>Example_iOS</span></div>
           <div class="card"><strong>배포</strong><span>Ad-hoc · App Store · FAD</span></div>
         </div>
       </section>
@@ -79,7 +79,7 @@
           <div class="diagram-label">SPM & 핵심 라이브러리</div>
           <pre class="mermaid">
 flowchart TB
-  APP[Doobeom]
+  APP[Example]
   APP --> FB[Firebase<br/>Analytics Auth Crashlytics<br/>DynamicLinks Messaging]
   APP --> SNS[Kakao · Naver<br/>Facebook · GoogleSignIn]
   APP --> GROW[Airbridge · FlareLane]
@@ -148,11 +148,11 @@ stateDiagram-v2
       <section id="webview">
         <h3>5. WebView & Bridge</h3>
         <div class="diagram">
-          <div class="diagram-label">Doobeom_iOS 메시지 핸들러</div>
+          <div class="diagram-label">Example_iOS 메시지 핸들러</div>
           <pre class="mermaid">
 sequenceDiagram
   participant W as Web
-  participant H as Doobeom_iOS
+  participant H as Example_iOS
   participant VC as WebViewController
   participant SDK as SNS/Push SDK
   W->>H: postMessage
@@ -242,7 +242,7 @@ flowchart LR
           <pre class="mermaid">
 flowchart TD
   R[db-market-ios]
-  R --> CM[Doobeom/]
+  R --> CM[Example/]
   R --> NE[NotificationExtension/]
   R --> TE[TestNotificationExtension/]
   R --> FA[fastlane/]
@@ -279,7 +279,7 @@ flowchart LR
         </div>
       </section>
 
-      <footer>doobeom Portfolio · portfolio-db-market-ios · doobeom Mobile</footer>
+      <footer>dmnk.x Portfolio · portfolio-db-market-ios · Mobile</footer>
     </div>
   </div>
   <script>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jenkins Pipeline — doobeom Portfolio</title>
+  <title>Jenkins Pipeline — Portfolio</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,13 +53,13 @@
 
 <header class="hero">
     <span class="badge">Jenkins Shared Library Portfolio</span>
-    <h2>두범(doobeom) Jenkins Pipeline<br/>공유 라이브러리</h2>
+    <h2>Jenkins Pipeline<br/>공유 라이브러리</h2>
     <p>
       다수 Git 조직·서비스의 빌드·배포를 표준화한 Jenkins Shared Library입니다.
       Groovy 기반 DSL로 체크아웃부터 CodeDeploy/Lambda 배포, Slack 알림, 승인까지 한 흐름으로 자동화합니다.
     </p>
     <div class="meta-row">
-      <span class="chip"><strong>회사</strong> 두범 (doobeom)</span>
+      <span class="chip"><strong>업종</strong> 이커머스</span>
       <span class="chip"><strong>유형</strong> CI/CD 플랫폼</span>
       <span class="chip"><strong>언어</strong> Groovy / Gradle</span>
       <span class="chip"><strong>인프라</strong> AWS · Jenkins</span>
@@ -70,12 +70,12 @@
   <section id="overview">
     <h2><span class="num">1</span> 프로젝트 개요</h2>
     <p>
-      <strong>두범 Jenkins Pipeline 공유 라이브러리</strong>는 Jenkinsfile마다 반복되던 AWS CLI 호출, Git 조작,
+      <strong>Jenkins Pipeline 공유 라이브러리</strong>는 Jenkinsfile마다 반복되던 AWS CLI 호출, Git 조작,
       Slack 웹훅, 배포 대기 로직을 공통 모듈로 추출한 사내 CI/CD 플랫폼입니다.
     </p>
     <p>
       Jenkins Global Pipeline Library로 등록되며, 각 서비스 Jenkinsfile에서는
-      <code>@Library('doobeom-lib') _</code> 한 줄로 로드한 뒤
+      <code>@Library('example-lib') _</code> 한 줄로 로드한 뒤
       <code>initialize</code> → <code>buildPipeline(buildConfig(...))</code> 패턴으로 배포 파이프라인을 구성합니다.
     </p>
 
@@ -100,7 +100,7 @@ flowchart LR
   end
 
   subgraph After["After ✅"]
-    Lib["doobeom-lib<br/>Shared Library"]
+    Lib["example-lib<br/>Shared Library"]
     JA[Jenkinsfile A] --> Lib
     JB[Jenkinsfile B] --> Lib
     JC[Jenkinsfile C] --> Lib
@@ -127,7 +127,7 @@ flowchart LR
     <h2><span class="num">2</span> 전체 아키텍처</h2>
     <p>
       라이브러리는 <strong>진입점(vars)</strong>과 <strong>도메인 로직(src)</strong>을 분리합니다.
-      Jenkinsfile은 vars API만 호출하고, AWS·Git·Slack 상세 구현은 <code>co.doobeom.*</code> 패키지에 둡니다.
+      Jenkinsfile은 vars API만 호출하고, AWS·Git·Slack 상세 구현은 <code>co.example.*</code> 패키지에 둡니다.
     </p>
 
     <div class="diagram" id="layers">
@@ -197,18 +197,18 @@ flowchart TB
     <div class="diagram">
       <pre class="mermaid">
 flowchart LR
-  ROOT["doobeom-jenkins-pipeline/"]
+  ROOT["example-jenkins-pipeline/"]
   ROOT --> CFG["config/<br/>users.yaml"]
   ROOT --> PIPE["pipeline/<br/>조직별 Jenkinsfile"]
   ROOT --> V["vars/<br/>글로벌 스텝"]
-  ROOT --> S["src/.../co/doobeom/<br/>도메인 패키지"]
+  ROOT --> S["src/.../co/example/<br/>도메인 패키지"]
   ROOT --> T["src/test/<br/>단위 테스트"]
   ROOT --> G["build.gradle"]
 
-  PIPE --> P1[doobeommarket]
-  PIPE --> P2[doobeom-data]
-  PIPE --> P3[doobeom-corp]
-  PIPE --> P4[doobeom-sys]
+  PIPE --> P1[examplemarket]
+  PIPE --> P2[example-data]
+  PIPE --> P3[example-corp]
+  PIPE --> P4[example-sys]
   PIPE --> P5[lambda / util]
 
   S --> A[aws]
@@ -387,7 +387,7 @@ flowchart TB
   ecr --- E1[DockerLogin]
       </pre>
     </div>
-    <p class="diagram-caption">그림 8. co.doobeom.aws 패키지 맵</p>
+    <p class="diagram-caption">그림 8. co.example.aws 패키지 맵</p>
 
     <div class="callout">
       Map으로 옵션을 넘기고, stdout/stderr/exitCode를 일관 처리하며,
@@ -507,13 +507,13 @@ flowchart LR
     <div class="diagram">
       <pre class="mermaid">
 flowchart TB
-  Lib((doobeom-lib))
+  Lib((example-lib))
 
-  Lib --> Market["doobeommarket"]
-  Lib --> Data["doobeom-data"]
-  Lib --> Corp["doobeom-corp"]
-  Lib --> Sys["doobeom-sys"]
-  Lib --> Smmt["doobeom-smmt"]
+  Lib --> Market["examplemarket"]
+  Lib --> Data["example-data"]
+  Lib --> Corp["example-corp"]
+  Lib --> Sys["example-sys"]
+  Lib --> Smmt["example-smmt"]
   Lib --> Lam["lambda"]
   Lib --> Util["util"]
 
@@ -543,10 +543,10 @@ flowchart TB
         <tr><th>조직</th><th>대표 서비스</th><th>배포 방식</th></tr>
       </thead>
       <tbody>
-        <tr><td>doobeommarket</td><td>커머스 웹·API·배치</td><td>CodeDeploy + S3 (PHP/Node 등)</td></tr>
-        <tr><td>doobeom-data</td><td>ETL, 검색, 추천</td><td>CodeDeploy / 컨테이너</td></tr>
-        <tr><td>doobeom-corp</td><td>인트라넷·공식 웹</td><td>CodeDeploy</td></tr>
-        <tr><td>doobeom-sys / lambda</td><td>미디어·바코드·이벤트 Lambda</td><td>Lambda 코드/Layer 갱신</td></tr>
+        <tr><td>examplemarket</td><td>커머스 웹·API·배치</td><td>CodeDeploy + S3 (PHP/Node 등)</td></tr>
+        <tr><td>example-data</td><td>ETL, 검색, 추천</td><td>CodeDeploy / 컨테이너</td></tr>
+        <tr><td>example-corp</td><td>인트라넷·공식 웹</td><td>CodeDeploy</td></tr>
+        <tr><td>example-sys / lambda</td><td>미디어·바코드·이벤트 Lambda</td><td>Lambda 코드/Layer 갱신</td></tr>
       </tbody>
     </table>
   </section>
@@ -614,7 +614,7 @@ flowchart LR
     <h2><span class="num">9</span> 사용 예시</h2>
     <p>최소 패턴은 아래와 같습니다. 실제 서비스는 Closure 안에서 승인·치환·배포를 채웁니다.</p>
 <pre>
-@Library('doobeom-lib@master') _
+@Library('example-lib@master') _
 
 pipeline {
     agent any
@@ -626,11 +626,11 @@ pipeline {
             steps {
                 script {
                     initialize([
-                        organization: "doobeommarket",
+                        organization: "examplemarket",
                         repositoryName: "db-market-web",
                         profile: "prod",
                         branch: "master",
-                        parameterStoreName: "/doobeom/db-market-web/env/prod",
+                        parameterStoreName: "/example/db-market-web/env/prod",
                     ])
                 }
             }
@@ -732,7 +732,7 @@ flowchart TB
   Goal --> R3["AWS/Slack 추상화"]
   Goal --> R4["다수 서비스 단일 DSL"]
 
-  R1 --> Out["산출물: doobeom-lib"]
+  R1 --> Out["산출물: example-lib"]
   R2 --> Out
   R3 --> Out
   R4 --> Out
@@ -743,15 +743,15 @@ flowchart TB
     <p class="diagram-caption">그림 16. 프로젝트 한 줄 요약</p>
 
     <p>
-      <strong>두범 Jenkins Pipeline 공유 라이브러리</strong>는 Groovy Shared Library로
+      <strong>Jenkins Pipeline 공유 라이브러리</strong>는 Groovy Shared Library로
       빌드·아카이브·업로드·배포·승인·알림을 표준화한 사내 CI/CD 플랫폼입니다.
       서비스는 DSL만 채우면 되고, 인프라·협업 연동은 라이브러리가 담당합니다.
     </p>
   </section>
 
   <footer>
-    doobeom Jenkins Pipeline Shared Library — Portfolio Document<br/>
-    Company alias: 두범 (doobeom) · Generated for portfolio presentation
+    Jenkins Pipeline Shared Library — Portfolio Document<br/>
+    Generated for portfolio presentation
   </footer>
     </div>
   </div>
