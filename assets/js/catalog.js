@@ -1,5 +1,6 @@
 /* Shared portfolio catalog — single source of truth */
 window.PORTFOLIOS = [
+  { id: "logistics-system", file: "pages/logistics-system.html", label: "물류 통합 시스템", group: "infra", desc: "웹·API·ETL·분석 DB 전체 구조", icon: "batch" },
   { id: "batch", file: "pages/batch.html", label: "Batch IaC", group: "infra", desc: "Batch 워크로드 IaC", icon: "batch" },
   { id: "structure", file: "pages/structure.html", label: "Automation Infra", group: "infra", desc: "Docker Compose 자동화 인프라", icon: "docker" },
   { id: "importer", file: "pages/importer.html", label: "Analysis Importer", group: "infra", desc: "비즈 통계 ETL 업로더", icon: "importer" },
